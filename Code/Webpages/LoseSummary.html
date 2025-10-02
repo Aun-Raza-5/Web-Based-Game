@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>You Lose!</title>
+    <link rel="stylesheet" href="Health.css" />
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-size: 1.3em;
+            background-color: darkgrey;
+            font-family: fantasy;
+        }
+
+        #head {
+            text-align: center;
+            grid-area: hd;
+            border: 1px solid;
+            background-color: black;
+            color: red;
+        }
+
+        #midColumn {
+            grid-area: mc;
+            border: 1px solid;
+            background-color: black;
+            color: red;
+
+        }
+
+        #footer {
+            margin-top: 5px;
+            text-align: center;
+            grid-area: ft;
+            border: 1px solid;
+            background-color: darkred;
+            color: white;
+        }
+
+        #restartButton {
+
+            font-family: fantasy;
+            font-size: 100%;
+            margin-top: 20px;
+            padding: auto;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+            width: 20%;
+            height: 20%;
+        }
+
+
+        #restartButton:hover {
+            background-color: green;
+        }
+
+        .Wrapper {
+            background-color: darkgray;
+            padding: 1px;
+            display: grid;
+            grid-template-columns: 70% 30%;
+            grid-template-areas:
+                "hd hd"
+                "mc mc"
+                "ft ft";
+        }
+    </style>
+    <script type="text/javascript">
+
+        if (!sessionStorage.getItem('roomCount')) {
+            sessionStorage.setItem('roomCount', '0');
+        }
+        if (!sessionStorage.getItem('itemCount')) {
+            sessionStorage.setItem('itemCount', '0');
+        }
+        if (!sessionStorage.getItem('bossCount')) {
+            sessionStorage.setItem('bossCount', '0');
+        }
+
+        let playerHealth = 100;
+        let survivalTime = 0;
+        let numRoomsEntered = 0;
+        let numItemsPickedUp = 0;
+        let numBossesDefeated = 0;
+
+        function checkGameOver() {
+            if (playerHealth <= 0) {
+                sessionStorage.setItem('survivalTime', survivalTime.toString());
+                window.location = 'LoseSummary.html'
+            }
+        }
+
+        setInterval(function () {
+            survivalTime++;
+            updateStatistics(survivalTime);
+            checkGameOver();
+        }, 1000);
+
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem("roomCount")) {
+                numRoomsEntered = parseInt(sessionStorage.getItem("roomCount"));
+            }
+            if (sessionStorage.getItem("itemCount")) {
+                numItemsPickedUp = parseInt(sessionStorage.getItem("itemCount"));
+            }
+            if (sessionStorage.getItem("bossCount")) {
+                numBossesDefeated = parseInt(sessionStorage.getItem("bossCount"));
+            }
+        });
+
+    </script>
+</head>
+
+<body>
+    <div class="Wrapper">
+        <div id="head">
+            <h1><strong>You Lose!</strong></h1>
+        </div>
+        <div id="midColumn">
+            <h2>Statistics</h2>
+            <ul>
+                <li>Time Survived: <span id="timeSurvived"></span></li>
+                <li>Rooms Entered: <span id="roomsEntered"></span></li>
+                <li>Items Picked Up: <span id="itemsPickedUp"></span></li>
+                <li>Bosses Defeated: <span id="bossesDefeated"></span></li>
+            </ul>
+            <button id="restartButton">Restart</button>
+            <br>
+            <br>
+        </div>
+        <div id="footer">Hint - Be careful various paths can lead you back to the pit! And remember, there is no giving
+            up.
+        </div>
+    </div>
+
+    <script src="../js/timedEvent.js"></script>
+    <script>
+
+
+        restartButton.addEventListener("click", restart)
+        function restart() {
+            sessionStorage.clear();
+            window.location = "Start.html";
+        }
+
+        function updateStatistics() {
+            let timeSurvivedElem = document.getElementById('timeSurvived');
+            let roomsEnteredElem = document.getElementById('roomsEntered');
+            let itemsPickedUpElem = document.getElementById('itemsPickedUp');
+            let bossesDefeatedElem = document.getElementById('bossesDefeated');
+
+            let startingTime = 240;
+            let timeSurvived = startingTime - parseInt(sessionStorage.getItem('timeRem'));
+
+            window.addEventListener('load', function () {
+                if (sessionStorage.getItem('timeRem') !== null) {
+                    timeRem = sessionStorage.getItem('timeRem');
+                    var dx = timeRem;
+                    dx = (240 -dx);
+                    timeSurvivedElem.textContent = dx;
+                } else {
+                    document.getElementById('time').innerHTML = 'ERROR';
+                }
+                if (sessionStorage.getItem('roomc') !== null) {
+                    roms = sessionStorage.getItem('roomc');
+                    let dq = roms;
+
+                    roomsEnteredElem.textContent = dq;
+                }
+                else {
+                    document.getElementById('ROM').innerHTML = 'ERROR';
+                }
+                //  if (sessionStorage.getItem('name') !== null) {
+                //      Name = sessionStorage.getItem('name');
+                //      let d = Name;
+
+                //       document.getElementById('nam').innerHTML = d + " Has emerged Victorious!";
+                //  }
+                //   else {
+                //        document.getElementById('nam').innerHTML = 'ERROR';
+                //  }
+
+                if (sessionStorage.getItem('item') !== null) {
+                    Item = sessionStorage.getItem('item');
+                    let de = Item;
+
+                    itemsPickedUpElem.textContent = de;
+                }
+                else {
+                    document.getElementById('ite').innerHTML = 'ERROR';
+                }
+
+
+                if (sessionStorage.getItem('bosse') !== null) {
+                    bos = sessionStorage.getItem('bosse');
+                    let dqe = bos;
+
+                    bossesDefeatedElem.textContent = dqe;
+                }
+                else {
+                    document.getElementById('bose').innerHTML = 'ERROR';
+                }
+            });
+            //    timeSurvivedElem.textContent = `${survivalTime} seconds`;
+            //     roomsEnteredElem.textContent = roomCount;
+            //   itemsPickedUpElem.textContent = itemCount;
+            //  bossesDefeatedElem.textContent = bossCount;
+        }
+
+        updateStatistics();
+
+        function enterRoom() {
+            numRoomsEntered++;
+            sessionStorage.setItem('roomCount', numRoomsEntered.toString());
+            updateStatistics();
+        }
+
+        function itemsPickedUp() {
+            numItemsPickedUp++;
+            sessionStorage.setItem('itemCount', numItemsPickedUp.toString());
+            updateStatistics();
+        }
+        function bossesDefeated() {
+            numBossesDefeated++;
+            sessionStorage.setItem('bossCount', numBossesDefeated.toString());
+            updateStatistics();
+        }
+    </script>
+</body>
+
+</html>

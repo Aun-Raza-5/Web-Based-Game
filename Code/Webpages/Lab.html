@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Room 3</title>
+    <link rel="stylesheet" href="Health.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #80471C;
+            font-family: fantasy;
+        }
+
+        #wholeContainer {
+            margin: auto;
+            margin-top: 40px;
+            display: flex;
+            border: black 2px solid;
+            width: 90%;
+            background-color: lightgrey;
+            height: 700px;
+
+        }
+
+        #leftContainer {
+            width: 50%;
+            background-color: #BDB7AB;
+        }
+
+        #title {
+            font-size: 50px;
+        }
+
+        .invalid {
+            background-color: rgba(255, 0, 0, 0.9);
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        #sub {
+            clear: both;
+        }
+
+        .in {
+            background-color: #98BF64;
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        #hints {
+            color: #006400;
+            margin: auto auto auto 40px;
+        }
+
+        #help {
+            float: left;
+        }
+
+        #textbox {
+            margin: auto auto auto 80px;
+        }
+
+
+        #story {
+            font-size: 20px;
+            overflow: hidden;
+            background-color: #BDB7AB;
+            height: 70%;
+            margin-left: 20px;
+
+        }
+
+        #story>h1 {
+            margin-left: 10px;
+            font-family: fantasy;
+        }
+
+        #gameplay {
+
+            border: black, 2px, red;
+            background-color: #98BF64;
+            height: 20%;
+            width: 75%;
+            margin: auto;
+            padding: auto;
+
+        }
+
+        #rightContainer {
+            width: 50%;
+            background-color: black;
+            margin: 0px, 0px, 0px, 0px;
+
+        }
+
+        #timeBar {
+            color: white;
+            text-align: right;
+        }
+
+        #visuals {
+            background-color: grey;
+            height: 77%;
+            margin-top: 0px;
+            width: 95%;
+            margin: auto;
+            background-image: url("../Images/Labratory.jpeg");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+
+        #gameImage {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            z-index: 1;
+        }
+
+        .playerHealth {
+            width: 50%;
+            margin: auto;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #userchoice {
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        #blackLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .ansb {
+            padding: 1px 1px 1px 1px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .option {
+            background-color: #006400;
+            border: 1px solid black;
+            margin: 50px auto auto 70px;
+            font-size: 1.05em;
+        }
+
+        .option:hover {
+            background-color: yellow;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        .Btns {
+            background-color: black;
+            color: white;
+            font-size: 1.1em;
+            border: none;
+            margin: 5px;
+        }
+
+        .Btns:hover {
+            color: black;
+            background-color: red;
+            border: none;
+        }
+
+        #buttons {
+            width: 20%;
+            margin: 20px auto 0px auto;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="buttons">
+        <button id="restartBtn" class="Btns" onclick="restart();">Restart game</button>
+    </div>
+    <div id="wholeContainer">
+        <div id="blackLayerTrans"></div>
+        <div id="leftContainer">
+            <div id="story">
+                <h1 id=title><strong>THE LABORATORY</strong></h1>
+                <p id="story1">You enter a labratory filled with various trinkets and potions
+                    <br>There is another door at the back of the room.
+                </p>
+                <p id="potionLog" class="hidden"></p>
+                <div id="textbox">
+                    <span id="msg"></span>
+                    <span id="hnt"></span>
+                    <p id="pic"></p>
+                    <ul id="hints"></ul>
+                </div>
+            </div>
+            <div id="gameplay">
+                <p id="te">Enter your answers here:</p>
+                <input type="text" size="40" max="20" class="in" id="UserChoice" onclick="reset();">
+                <button class="ansb" id="sub" onclick="answers(); showHint();">Confirm</button><br>
+                <button id="potionOption1" class="hidden" onclick="drinkPotion()">Drink Potion</button>
+                <button id="potionOption2" class="hidden" onclick="dontDrinkPotion()">Disregard Potion</button>
+            </div>
+        </div>
+        <div id="rightContainer">
+            <div id="timeBar">
+                <p id="timeRemainingBar">Time Remaining: <span id="t">?</span></p>
+                <img id="torch" src="../Images/torches1.png">
+            </div>
+            <div id="visuals">
+                <img class="hidden" id="gameImage">
+                <img id="blackLayer" src="../Images/blackLayer.jpg">
+            </div>
+            <div class="playerHealth">
+                <div id="backLevel">
+                    <div id="frontLevel">
+                    </div>
+                </div>
+                <p id="healthIndicator" style="margin-top: -4px;">/100</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="PickUpPotionAudio" src="../Music/pick up potion.mp3"></audio>
+    <audio id="DoorAudio" src="../Music/open door.mp3"></audio>
+    <audio id="FootstepsAudio" src="../Music/walking.mp3"></audio>
+    <audio id="DisregardAudio" src="../Music/Disregard.mp3"></audio>
+    <audio id="DrinkPotionAudio" src="../Music/DrinkPotion.mp3"></audio>
+
+
+    <script src="../js/timedEvent.js"></script>
+    <script>
+        var x = 0;
+        var correct = false;
+        let potionDrank = false;
+        window.addEventListener('load', setHealth);
+        var potionImages;
+        let eventStatus = sessionStorage.getItem("eventPotion");
+        window.addEventListener('load', function () {
+            document.getElementById('blackLayerTrans').style.opacity = "0";
+        });
+
+        function playPickUpPotionAudio() {
+            var audio = document.getElementById('PickUpPotionAudio');
+            audio.play;
+        }
+        function playFootsteps() {
+            var audio = document.getElementById('FootstepsAudio');
+            audio.play();
+        }
+        function playDoor() {
+            var audio = document.getElementById('DoorAudio');
+            audio.play();
+        }
+        function playDisregard() {
+            var audio = document.getElementById('DisregardAudio');
+            audio.play();
+        }
+        function playDrinkPotion() {
+            var audio = document.getElementById('DrinkPotionAudio');
+            audio.play();
+        }
+
+        //       function updateCountdown() {
+        //          countdown--;
+        //          if (countdown < 0) {
+        //              clearInterval(intervalId);
+        //          } else {
+        //             var opacity = 1 - (countdown / 240);
+        //             document.querySelector('.blackLayer').style.opacity = opacity;
+        //             document.getElementById('t').innerHTML = countdown;
+        //             if (countdown === 240) {
+        ///                 document.querySelector('.blackLayer').style.opacity = 0;
+        //             }
+        //         }
+        //     }
+        //
+
+        window.addEventListener('load', loadPotionImage); // these are necessary dont delete 
+        function loadPotionImage() {
+            fetch('http://andymcdowell.hosting.hal.davecutting.uk/1030_APIs/diceroll.php')
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    let dice = data;
+                    console.log(dice);
+                    potionImages = dice;
+                })
+        }
+
+        window.addEventListener('load', loadPotionImage); // these are necessary dont delete 
+        function potionImage() {
+            loadPotionImage();
+            switch (potionImages) {
+                case 1:
+                    document.getElementById('gameImage').src = "../Images/blue potion.png"  //https://pixabay.com/images/download/potion-5989001_1280.png?attachment&modal source of potion images
+                    break;
+                case 2:
+                    document.getElementById('gameImage').src = "../Images/pink potion.png"
+                    break;
+                case 3:
+                    document.getElementById('gameImage').src = "../Images/yellow potion.png"
+                    break;
+                case 4:
+                    document.getElementById('gameImage').src = "../Images/green potion.png"
+                    break;
+                case 5:
+                    document.getElementById('gameImage').src = "../Images/black potion.png"
+                    break;
+                case 6:
+                    document.getElementById('gameImage').src = "../Images/red potion.png"
+                    break;
+                default:
+                    document.getElementById('story1').innerHTML = 'Dice roll error';
+                    break;
+            }
+        }
+
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem('timeRem') !== null) {
+                timeRem = sessionStorage.getItem('timeRem');
+                startTimer();
+            } else {
+                document.getElementById('t').innerHTML = 'ERROR';
+            }
+        });
+        window.addEventListener('load', function () {
+
+            if (sessionStorage.getItem("ll") != 1) {
+                if (sessionStorage.getItem("roomc") != "ERROR") {
+                    if (sessionStorage.getItem("roomc") >= 0) {
+                        var y = sessionStorage.getItem("roomc");
+                        y++;
+                        sessionStorage.setItem("roomc", y);
+                    }
+                    else { sessionStorage.setItem("roomc", "ERROR") }
+                }
+                sessionStorage.setItem("ll", 1);
+            }
+        }
+        );
+        function goBack() {
+            playFootsteps();
+            event.preventDefault();
+            sessionStorage.setItem('timeRem', timeRem);
+            if (timer !== undefined) {
+                clearInterval(timer);
+            }
+            window.location = "ThreePaths.html";
+        }
+
+        function goForward() {
+            playDoor();
+            setTimeout(function () {
+                window.location.href = "Coffin.html";
+            }, 1000);
+            event.preventDefault();
+            sessionStorage.setItem('timeRem', timeRem);
+            if (timer !== undefined) {
+                clearInterval(timer);
+            }
+        }
+
+
+        let potiongot = "";
+        function potionAffectGood() {
+
+            health = sessionStorage.getItem('staticHealth');
+            if (health < 80) {
+                healthIncrease = 20;
+                health = +healthIncrease + +health;
+                sessionStorage.setItem('staticHealth', health);
+                document.getElementById('healthIndicator').innerHTML = health + '/100';
+                document.getElementById('frontLevel').style.width = health + '%';
+                document.getElementById('potionLog').className = 'visible';
+                document.getElementById('potionLog').innerHTML = 'You drank a healing potion, +20 HP!';
+                potiongot = "Healing potion";
+                setHealth;
+            } else if (health < 100) {
+                health = 100;
+                document.getElementById('potionLog').innerHTML = 'You drank a healing potion, maximum HP restored!';
+                document.getElementById('potionLog').className = 'visible';
+                sessionStorage.setItem('staticHealth', health);
+                document.getElementById('healthIndicator').innerHTML = health + '/100';
+                document.getElementById('frontLevel').style.width = health + '%';
+                potiongot = "Max Healing potion";
+                setHealth;
+            } else if (health = 100) {
+                document.getElementById('potionLog').className = 'visible';
+                document.getElementById('potionLog').innerHTML = 'The potion seemingly had no affect upon you...';
+                potiongot = "Useless potion";
+            }
+        }
+
+        function potionAffectBad() {
+            health = sessionStorage.getItem('staticHealth');
+            if (health > 20) {
+                health = health - 20;
+                sessionStorage.setItem('staticHealth', health);
+                document.getElementById('healthIndicator').innerHTML = health + '/100';
+                document.getElementById('frontLevel').style.width = health + '%';
+                document.getElementById('potionLog').className = 'visible';
+                document.getElementById('potionLog').innerHTML = 'You drank a cursed potion, -20 HP!';
+
+                potiongot = "Cursed potion";
+                setHealth;
+            } else {
+                window.location = "LoseSummary.html";
+            }
+        }
+
+
+        function search() {
+            if (eventStatus == "false") {
+                playPickUpPotionAudio();
+                document.getElementById('story1').innerHTML = "You find a potion in the labratory";
+                document.getElementById('msg').className = "hidden";
+                document.getElementById('hnt').className = "hidden";
+                document.getElementById('pic').className = "hidden";
+                document.getElementById('hints').className = "hidden";
+                document.getElementById('sub').className = "hidden";
+                document.getElementById('UserChoice').className = "hidden";
+                document.getElementById('te').className = "hidden";
+                document.getElementById('potionOption1').className = "option";
+                document.getElementById('potionOption2').className = "option";
+                document.getElementById('gameImage').className = 'visible';
+                potionImage();
+            } else {
+                document.getElementById('msg').innerHTML = "<br>There is nothing else in the room, go back or open the door to go forward";
+            }
+        }
+
+        function drinkPotion() {
+            playDrinkPotion();
+            var chance = Math.random();
+            if (chance < 0.5) {
+                potionAffectBad();
+            } else {
+                potionAffectGood();
+            }
+            document.getElementById('story1').innerHTML = "You can turn back the way you came or proceed forward...";
+            document.getElementById('gameImage').src = "";
+            document.getElementById('potionOption1').className = 'hidden'
+            document.getElementById('potionOption2').className = 'hidden'
+            document.getElementById('gameImage').src = "";
+            document.getElementById('potionOption1').className = 'hidden'
+            document.getElementById('potionOption2').className = 'hidden'
+            document.getElementById('msg').className = "visible";
+            document.getElementById('hnt').className = "visible";
+            document.getElementById('pic').className = "visible";
+            document.getElementById('hints').className = "visible";
+            document.getElementById('sub').className = "ansb";
+            document.getElementById('UserChoice').className = "in";
+            document.getElementById('te').className = "visible";
+            eventStatus = true;
+            sessionStorage.setItem("eventPotion", eventStatus)
+            let e = "Potion"
+            let items = sessionStorage.getItem("item");
+            if (items != null) {
+                items = items + ", " + potiongot;
+            }
+            else {
+
+                items = potiongot;
+            }
+            sessionStorage.setItem("item", items);
+            correct = false;
+            xe = 0;
+            document.getElementById('UserChoice').value = "";
+
+            answers();
+
+        }
+        var xe = 1;
+        function dontDrinkPotion() {
+            playDisregard();
+            document.getElementById('story1').innerHTML = "You can turn back the way you came or proceed forward to the door...";
+            document.getElementById('gameImage').src = "";
+            document.getElementById('potionOption1').className = 'hidden'
+            document.getElementById('potionOption2').className = 'hidden'
+            document.getElementById('msg').className = "visible";
+            document.getElementById('hnt').className = "visible";
+            document.getElementById('pic').className = "visible";
+            document.getElementById('hints').className = "visible";
+            document.getElementById('sub').className = "ansb";
+            document.getElementById('UserChoice').className = "in";
+            document.getElementById('te').className = "visible";
+            correct = false;
+            xe = 0;
+            document.getElementById('UserChoice').value = "";
+
+            answers();
+
+        }
+        function answers() {
+            const reg = /^[ a-zA-Z\-]+$/;
+            var UserAns = document.getElementById('UserChoice').value;
+            var ans = UserAns.toLowerCase();
+            if ((ans.includes("back") == true || ans.includes("previous room") == true || ans.includes("leave") == true || ans.includes("turn around") == true)
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                window.location = "ThreePaths.html";
+                correct = true;
+            } else if ((ans.includes("open") == true || ans.includes("door") == true || ans.includes("forward") == true || ans.includes("unlock") == true || ans.includes("straight"))
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                window.location = "Coffin.html";
+                correct = true;
+
+            } else if ((ans.includes("search") == true || ans.includes("look around") == true || ans.includes("explore") || ans.includes("potion"))
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                if (xe == 1) {
+                    event.preventDefault();
+                    search();
+                    correct = true;
+                }
+                else {
+
+                    document.getElementById('msg').innerHTML = "<br>You have already searched the room";
+                    document.getElementById('UserChoice').className = "in";
+                    document.getElementById('UserChoice').value = "";
+                    correct = false;
+
+                }
+
+            } else if (ans.includes("give up") == true
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                window.location = "Pit.html";
+                correct = true;
+            } else if (ans == "") {
+                if (xe != 1) {
+                }
+                else {
+                    document.getElementById('msg').innerHTML = "<br>Answers can not be empty.";
+                    document.getElementById('UserChoice').className = "invalid";
+                    correct = false;
+                    x--;
+                }
+            } else if (reg.test(ans) == false) {
+                document.getElementById('UserChoice').className = "invalid";
+                document.getElementById('UserChoice').value = "Text only!";
+                correct = false;
+            } else {
+                document.getElementById('msg').innerHTML = "<br>Invalid answer, please try again.";
+                document.getElementById('UserChoice').className = "invalid";
+                document.getElementById('UserChoice').value = "Wrong answer!";
+                correct = false;
+            }
+
+        }
+        //Aun
+        // for all the hints, if u need to change hints just change the options in array, i will change the code myself.
+        function showHint() {
+            x++;
+            if (x > 2 && correct == false) {
+                document.getElementById('pic').innerHTML = '<img id = "help" src = "../Images/help.png" alt="Help">';
+                document.getElementById('hnt').innerHTML = "<br>Here are some hints for you: ";
+                document.getElementById('help').addEventListener("mouseover", show);
+                document.getElementById('help').addEventListener("mouseleave", hide);
+            } else if (correct) {
+                document.getElementById('pic').innerHTML = '';
+            }
+        }
+        //jake
+        // this contains the array for all hints
+        function show() {
+            var options = ["You can turn back", "You can open the door", "You can search the room for supplies"];
+            let hints = document.getElementById('hints');
+            for (i = 0; i < options.length; i++) {
+                var li = document.createElement('li');
+                li.innerText = options[i];
+                hints.appendChild(li);
+            }
+        }
+        function hide() {
+            document.getElementById('hints').innerHTML = "";
+        }
+        function reset() {
+            var choice = document.getElementById('UserChoice');
+            if (choice.className == "invalid") {
+                choice.className = "in";
+                choice.value = "";
+                document.getElementById('UserChoice') = choice;
+
+
+            }
+        }
+        function restart() {
+            window.location = "Start.html";
+        }
+    </script>
+</body>
+
+</html>

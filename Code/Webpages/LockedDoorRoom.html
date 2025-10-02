@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Room 5</title>
+    <link rel="stylesheet" href="Health.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #80471C;
+            font-family: fantasy;
+        }
+
+        #wholeContainer {
+            margin: auto;
+            margin-top: 40px;
+            display: flex;
+            border: black 2px solid;
+            width: 90%;
+            background-color: lightgrey;
+            height: 700px;
+
+        }
+
+        #leftContainer {
+            width: 50%;
+            background-color: #BDB7AB;
+        }
+
+        #title {
+            font-size: 50px;
+        }
+
+        #story {
+            font-size: 20px;
+            overflow: hidden;
+            background-color: #BDB7AB;
+            height: 70%;
+            margin-left: 20px;
+
+        }
+
+        #story>h1 {
+            margin-left: 10px;
+            font-family: fantasy;
+        }
+
+        #gameplay {
+            border: black, 2px, red;
+            background-color: #98BF64;
+            height: 20%;
+            width: 75%;
+            margin: auto;
+            padding: auto;
+        }
+
+        .in {
+            background-color: #98BF64;
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        .invalid {
+            background-color: rgba(255, 0, 0, 0.9);
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        #hints {
+            color: #006400;
+            margin: auto auto auto 40px;
+        }
+
+        #help {
+            float: left;
+        }
+
+        #textbox {
+            margin: auto auto auto 80px;
+        }
+
+        #rightContainer {
+            width: 50%;
+            background-color: black;
+            margin: 0px, 0px, 0px, 0px;
+        }
+
+        #timeBar {
+            color: white;
+            text-align: right;
+        }
+
+        #visuals {
+            background-image: url("../Images/treasureChestRoom.jpeg");
+            background-color: grey;
+            height: 77%;
+            margin-top: 0px;
+            width: 95%;
+            margin: auto;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+
+        #gameImage {
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .playerHealth {
+            width: 50%;
+            margin: auto;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .option:hover {
+            color: yellow;
+        }
+
+        .dangerOption:hover {
+            color: red;
+        }
+
+        .blackLayer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('../Images/blackLayer.jpg');
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+        }
+
+        #blackLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .imgshow {
+            display: block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            margin: 50px auto auto 50px;
+            background-color: #006400;
+            border: 1px solid black;
+            color: black;
+            font-size: 1.2em;
+        }
+
+        .visible:hover {
+            background-color: yellow;
+        }
+
+        .Btns {
+            background-color: black;
+            color: white;
+            font-size: 1.1em;
+            border: none;
+            margin: 5px;
+        }
+
+        .Btns:hover {
+            color: black;
+            background-color: red;
+            border: none;
+        }
+        #buttons {
+            width: 20%;
+            margin: 20px auto 0px auto;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="buttons">
+        <button id="restartBtn" class="Btns" onclick="restart();">Restart game</button>
+    </div>
+    <div id="wholeContainer">
+        <div id="blackLayerTrans"></div>
+        <div id="leftContainer">
+            <div id="story">
+                <h1 id=title><strong>TREASURE ROOM</strong></h1>
+                <p id="story1">You enter a room with a treasure chest in the center. Will you open the chest and face
+                    whatever is
+                    inside or just turn back?</p>
+                <div id="textbox">
+                    <span id="msg"></span>
+                    <p id="pic"></p>
+                    <ul id="hints"></ul>
+                </div>
+            </div>
+            <div id="gameplay">
+                <button id="swordOption1" class="hidden" onclick="pickSword()">Equip Staff</button>
+                <button id="swordOption2" class="hidden" onclick="dontPickSword()">Disregard Staff</button>
+                <p id="input">Enter your answers here:</p>
+                <input type="text" size="40" max="20" class="in" id="UserChoice" onclick="reset();">
+                <button id="sub" onclick="answers(); showHint();">Confirm</button><br>
+            </div>
+        </div>
+        <div id="rightContainer">
+            <div id="timeBar">
+                <p id="timeRemainingBar">Time Remaining: <span id="t">?</span></p>
+                <img id="torch" src="../Images/torches1.png">
+            </div>
+            <div id="visuals">
+                <img id="gameImage" class="hidden" src="../Images/Staff.png" alt="An image of a Sword">
+                <img id="blackLayer" src="../Images/blackLayer.jpg">
+            </div>
+            <div class="playerHealth">
+                <div id="backLevel">
+                    <div id="frontLevel">
+                    </div>
+                </div>
+                <p id="healthIndicator" style="margin-top: -4px;">/100</p>
+            </div>
+        </div>
+    </div>
+
+    <audio id="FootstepsAudio" src="../Music/walking.mp3"></audio>
+    <audio id="ChestOpenAudio" src="../Music/ChestOpen.mp3"></audio>
+    <audio id="NewItemAudio" src="../Music/new item.mp3"></audio>
+    <audio id="DisregardAudio" src="../Music/Disregard.mp3"></audio>
+
+    <script src="../js/timedEvent.js"></script>
+    <script>
+        var x = 0;
+        var correct = false;
+        var eventStatus = sessionStorage.getItem('eventStaff');
+        console.log(eventStatus);
+        window.addEventListener('load', setHealth);
+
+        // for all acceptable answers (Aun)
+        function answers() {
+            const reg = /^[ a-zA-Z\-]+$/;
+            var UserAns = document.getElementById('UserChoice').value;
+            var ans = UserAns.toLowerCase();
+            if (reg.test(ans) == false) {
+                document.getElementById('UserChoice').className = "invalid";
+                document.getElementById('UserChoice').value = "Text only!";
+                correct = false;
+            } else if (ans.includes("chest") == true
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                openChest();
+                correct = true;
+            } else if (ans == "") {
+                document.getElementById('msg').innerHTML = "<br>Answers can not be empty.";
+                document.getElementById('UserChoice').className = "invalid";
+                correct = true;
+                x--;
+            } else if ((ans.includes("back") == true || ans.includes("previous room") == true || ans.includes("leave") == true || ans.includes("turn around") == true)
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                goBack();
+                correct = true;
+            } else {
+                document.getElementById('msg').innerHTML = "<br>Invalid answer, please try again.";
+                document.getElementById('UserChoice').className = "invalid";
+                document.getElementById('UserChoice').value = "Wrong answer!";
+                correct = false;
+            }
+        }
+        //Aun
+        // for all the hints, if u need to change hints just change the options in array, i will change the code myself.
+        function showHint() {
+            x++;
+            if (x > 2 && correct == false) {
+                document.getElementById('pic').innerHTML = '<img id = "help" src = "../Images/help.png" alt="Help">';
+                document.getElementById('msg').innerHTML = "<br>Here are some hints for you: ";
+                document.getElementById('help').addEventListener("mouseover", show);
+                document.getElementById('help').addEventListener("mouseleave", hide);
+            } else if (correct) {
+                document.getElementById('pic').innerHTML = '';
+            }
+        }
+        //Aun
+        // this contains the array for all hints
+        function show() {
+            var options = ["You can turn back", "You can open the chest"];
+            let hints = document.getElementById('hints');
+            for (i = 0; i < options.length; i++) {
+                var li = document.createElement('li');
+                li.innerText = options[i];
+                hints.appendChild(li);
+            }
+        }
+        function hide() {
+            document.getElementById('hints').innerHTML = "";
+        }
+        function reset() {
+            var choice = document.getElementById('UserChoice');
+            if (choice.className == "invalid") {
+                choice.className = "in";
+                choice.value = "";
+            }
+        }
+        // till here (Aun) for texts only
+
+        window.addEventListener('load', function () {
+            document.getElementById('blackLayerTrans').style.opacity = "0";
+        });
+        window.addEventListener('load', function () {
+
+            if (sessionStorage.getItem("ldrl") != 1) {
+                if (sessionStorage.getItem("roomc") != "ERROR") {
+                    if (sessionStorage.getItem("roomc") >= 0) {
+                        var y = sessionStorage.getItem("roomc");
+                        y++;
+                        sessionStorage.setItem("roomc", y);
+                    }
+                    else { sessionStorage.setItem("roomc", "ERROR") }
+                }
+                sessionStorage.setItem("ldrl", 1);
+            }
+        }
+        );
+
+        function playFootsteps() {
+            var audio = document.getElementById('FootstepsAudio');
+            audio.play();
+        }
+
+        function playChestOpen() {
+            var audio = document.getElementById('ChestOpenAudio');
+            audio.play();
+        }
+        function playNewItem() {
+            var audio = document.getElementById('NewItemAudio');
+            audio.play();
+        }
+        function playDisregard() {
+            var audio = document.getElementById('DisregardAudio')
+            audio.play();
+        }
+
+
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem('timeRem') !== null) {
+                timeRem = sessionStorage.getItem('timeRem');
+                startTimer();
+            } else {
+                document.getElementById('t').innerHTML = 'ERROR';
+            }
+        });
+
+        function goBack() {
+            playFootsteps();
+            event.preventDefault();
+            sessionStorage.setItem('timeRem', timeRem);
+            if (timer !== undefined) {
+                clearInterval(timer);
+            }
+            window.location = "LockedDoor3Paths.html";
+        }
+
+        function openChest() {
+            if (eventStatus == "false") {
+                playChestOpen();
+                document.getElementById('gameImage').className = 'imgshow';
+                document.getElementById('swordOption1').className = 'visible';
+                document.getElementById('swordOption2').className = 'visible';
+                document.getElementById('input').className = 'hidden';
+                document.getElementById('UserChoice').className = 'hidden';
+                document.getElementById('sub').className = 'hidden';
+            } else {
+                document.getElementById('story1').innerHTML = 'You have already picked up the contents of the chest. There is nothing else of interest within the room.'
+            }
+        }
+        let sw = "";
+        function pickSword() {
+            eventStatus = true;
+            sessionStorage.setItem('eventStaff', eventStatus);
+            playNewItem();
+       
+            document.getElementById('gameImage').className = 'hidden';
+                document.getElementById('swordOption1').className = 'hidden';
+                document.getElementById('swordOption2').className = 'hidden';
+                document.getElementById('input').className = '';
+                document.getElementById('UserChoice').className = 'in';
+                document.getElementById('sub').className = '';
+
+
+
+
+
+            sw = "Staff of Wonder";
+         
+
+            //James weapon damage session storage for combat
+            staticWeaponDamage = sessionStorage.getItem('staticWeaponDamage');
+            staticWeaponDamage = 2;
+            sessionStorage.setItem('staticWeaponDamage', staticWeaponDamage);
+
+
+            //Jake's Summary session storage
+       
+            let s = sessionStorage.getItem("item");
+            if (s == null) {
+                s = sw;
+            }
+            else {
+                s = s + ", " + sw;
+            }
+            sessionStorage.setItem("item", s);
+
+
+        }
+        
+
+        function dontPickSword() {
+            playDisregard();
+            document.getElementById('gameImage').className = 'hidden';
+            document.getElementById('swordOption1').className = 'hidden';
+            document.getElementById('swordOption2').className = 'hidden';
+            document.getElementById('input').className = '';
+            document.getElementById('UserChoice').className = 'in';
+            document.getElementById('sub').className = '';
+        }
+        function restart() {
+            window.location = "Start.html";
+        }
+    
+    </script>
+</body>
+
+</html>

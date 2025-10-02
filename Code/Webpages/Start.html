@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<!--403870006 (Syed Aun)-->
+
+<head>
+    <title>EXILE</title>
+    <!--CSS-->
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            padding: 0;
+            text-align: center;
+            margin: 0;
+        }
+
+        body {
+            background-image: url("../Images/ref.jpeg");
+            background-repeat: no-repeat;
+            background-size: cover;
+
+        }
+
+        #wrapper {
+            border-radius: 15px;
+            width: 90%;
+            overflow: auto;
+            padding: 15px;
+            margin: 40px auto;
+        }
+
+        #head {
+            margin: 35px auto;
+            font-size: 1.6em;
+            color: white;
+            font-weight: bold;
+        }
+
+        #title {
+            max-width: 100%;
+        }
+
+        #start {
+            font-size: 40px;
+            width: 40%;
+            margin: 300px auto;
+            background-color: transparent;
+            color: white;
+            border: none;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        #start-img {
+            background-color: transparent;
+            border: none;
+            alt: Start button;
+        }
+
+        #start-img:hover {
+            filter: brightness(2.0);
+        }
+
+        #start-img:hover p {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <div id="head">
+            <img id="title" src="../Images/title.png" alt="An image of the title of the game (Dragons and Dungeons)">
+        </div>
+        <div id="start" onclick="StartGame();">
+            <img id="start-img" src="../Images/Start Game.png" alt="An image of the start game page background">
+        </div>
+    </div>
+    <audio id="musicaudio" src="../Music/backgroundMusic.mp3"></audio>
+    <!--Javascript-->
+    <script type="text/javascript">
+        document.addEventListener(musicPlay);
+        function musicPlay() {
+            playmusicaudio();
+            document.getElementById('music').play();
+            document.removeEventListener('click', musicPlay);
+        }
+        function StartGame() {
+            var url = "Menu.html";
+            window.location = url;
+        }
+        function playmusic() {
+            var audio = document.getElementById('music')
+            audio.play();
+        }
+
+    </script>
+</body>
+
+
+
+</html>

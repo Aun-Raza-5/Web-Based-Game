@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>You win!</title>
+    <link rel="stylesheet" href="Health.css" />
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-size: 1.3em;
+            background-color: darkgrey;
+            font-family: fantasy;
+        }
+
+        #head {
+            text-align: center;
+            grid-area: hd;
+            border: 1px solid;
+            background-color: black;
+            color: gold;
+        }
+
+        #midColumn {
+            grid-area: mc;
+            border: 1px solid;
+            background-color: black;
+            color: gold;
+            font-size: 20px;
+
+        }
+
+        #midColumn>p {
+            background-color: black;
+            color: gold;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        #TreasureImage {
+            padding: auto;
+            margin-left: auto;
+            margin-right: auto;
+            width: 40%;
+            height: 40%;
+            z-index: 2;
+
+        }
+
+        .center {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 50%;
+        }
+
+        #footer {
+            margin-top: 5px;
+            text-align: center;
+            grid-area: ft;
+            border: 1px solid;
+            background-color: darkred;
+            color: white;
+        }
+
+        #restartButton {
+
+            font-family: fantasy;
+            font-size: 100%;
+            margin-top: 20px;
+            padding: auto;
+            margin-left: auto;
+            margin-right: auto;
+            display: block;
+            width: 20%;
+            height: 5%;
+        }
+
+
+        #restartButton:hover {
+            background-color: green;
+        }
+
+        .Wrapper {
+            background-color: darkgray;
+            display: grid;
+            grid-template-columns: 70% 30%;
+            grid-template-areas:
+                "hd hd"
+                "mc mc"
+                "ft ft";
+        }
+    </style>
+    <script type="text/javascript">
+
+    </script>
+</head>
+
+<body>
+    <div class="Wrapper">
+        <div id="head">
+            <h1 id="nam"><strong>You Win!</strong></h1>
+        </div>
+        <div id="midColumn">
+            <p>You slayed the dragon and uncovered its treasure!</p>
+            <img id="TreasureImage" src="../Images/winning summary.JPG" alt="An image of a treasure chest"
+                class="center">
+            <h2>Statistics</h2>
+            <ul>
+                <li id="time">Time Survived: </li>
+                <li id="ROM">Rooms Entered: </li>
+                <li id="ite">Items Picked Up: </li>
+                <li id="bose">Bosses Defeated: </li>
+            </ul>
+            <button id="restartButton">Restart</button>
+        </div>
+        <div id="footer">Hint - There is a very powerful staff hidden in the dungeon!
+        </div>
+    </div>
+
+    <script src="../js/timedEvent.js"></script>
+    <script>
+
+        restartButton.addEventListener("click", restart)
+        function restart() {
+            sessionStorage.clear();
+            window.location = "start.html";
+        }
+
+
+
+
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem('timeRem') !== null) {
+                timeRem = sessionStorage.getItem('timeRem');
+                var dx = timeRem;
+                dx = (240 -dx);
+                document.getElementById('time').innerHTML = "Time Survived:" + dx;
+            } else {
+                document.getElementById('time').innerHTML = 'ERROR';
+            }
+            if (sessionStorage.getItem('roomc') !== null) {
+                roms = sessionStorage.getItem('roomc');
+                let dq = roms;
+
+                document.getElementById('ROM').innerHTML = "Rooms Cleared: " + dq;
+            }
+            else {
+                document.getElementById('ROM').innerHTML = 'ERROR';
+            }
+            if (sessionStorage.getItem('name') !== null) {
+                Name = sessionStorage.getItem('name');
+                let d = Name;
+
+                document.getElementById('nam').innerHTML = d + " Has emerged Victorious!";
+            }
+            else {
+                document.getElementById('nam').innerHTML = 'ERROR';
+            }
+
+            if (sessionStorage.getItem('item') !== null) {
+                Item = sessionStorage.getItem('item');
+                let de = Item;
+
+                document.getElementById('ite').innerHTML = "Items picked up: " + de;
+            }
+            else {
+                document.getElementById('ite').innerHTML = 'ERROR';
+            }
+
+
+            if (sessionStorage.getItem('bosse') !== null) {
+                bos = sessionStorage.getItem('bosse');
+                let dqe = bos;
+
+                document.getElementById('bose').innerHTML = "Bosses Defeated: " + dqe;
+            }
+            else {
+                document.getElementById('bose').innerHTML = 'ERROR';
+            }
+        });
+
+
+
+
+
+    </script>
+</body>
+
+</html>

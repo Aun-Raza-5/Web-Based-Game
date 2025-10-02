@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>The Whisperer</title>
+    <link rel="stylesheet" href="Health.css" />
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-size: 1.3em;
+            background-color: darkgrey;
+            font-family: fantasy;
+        }
+
+        #head {
+            text-align: center;
+            grid-area: hd;
+            border: 1px solid;
+            background-color: black;
+            color: red;
+        }
+
+        #midColumn {
+            grid-area: mc;
+            border: 1px solid;
+            background-color: black;
+            color: red;
+
+        }
+
+        #enemyImage {
+            display: block;
+            width: 50%;
+            height: 100%;
+        }
+
+        #footer {
+            margin-top: 5px;
+            text-align: center;
+            grid-area: ft;
+            border: 1px solid;
+            background-color: darkred;
+            color: white;
+        }
+
+        .Wrapper {
+            background-color: darkgray;
+            padding: 1px;
+            display: grid;
+            grid-template-columns: 70% 30%;
+            grid-template-areas:
+                "hd hd"
+                "mc mc"
+                "ft ft";
+        }
+
+        #bossHealthBar {
+            border: black 2px solid;
+            background-color: green;
+            text-align: center;
+            width: 60%;
+            height: 6%;
+            margin: auto;
+            margin-top: 5px;
+        }
+
+        .playerHealth {
+            width: 50%;
+            margin: auto;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #healthIndicator {
+            color: white;
+        }
+
+        #bossHealthIndicator {
+            color: white;
+        }
+
+        .boss {
+            width: 60%;
+            margin: auto;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        #bossBackLevel {
+            width: 100%;
+            height: 50px;
+            padding: 0px;
+            border: 2px solid black;
+            background-color: rgb(194, 7, 7);
+        }
+
+        #container {
+            display: flex;
+        }
+
+        #combatLog {
+            color: goldenrod;
+            width: 39%;
+            margin-left: 10px;
+        }
+
+        #log {
+            color: white;
+        }
+
+        #enemyLog {
+            color: red;
+        }
+
+        #enemyDisplay {
+            margin-left: -10px;
+            width: 80%;
+        }
+
+        #bossFrontLevel {
+            width: 100%;
+            height: 100%;
+            background-color: rgb(244, 182, 25);
+            color: white;
+        }
+
+        #gameplay {
+            margin-top: 30px;
+            text-align: center;
+
+        }
+
+        #light {
+            width: 20%;
+            height: 50px;
+            background-color: burlywood;
+            font-family: fantasy;
+        }
+
+        #charge {
+            width: 20%;
+            height: 50px;
+            background-color: orange;
+            font-family: fantasy;
+        }
+
+        #block {
+            width: 20%;
+            height: 50px;
+            background-color: lightblue;
+            font-family: fantasy;
+        }
+
+        #light:hover {
+            background-color: rgb(128, 96, 54);
+        }
+
+        #charge:hover {
+            background-color: rgb(167, 109, 1);
+        }
+
+        #block:hover {
+            background-color: rgb(83, 188, 223);
+        }
+
+        .Btns {
+            background-color: yellow;
+            color: black;
+            font-size: 1em;
+            border: none;
+            margin: 5px;
+        }
+
+        .Btns:hover {
+            color: black;
+            background-color: red;
+            border: none;
+        }
+
+        #buttons {
+            margin: 10px auto 5px auto;
+        }
+    </style>
+
+</head>
+
+<body onload="setHealth()">
+    <div class="Wrapper">
+        <div id="head">
+            <h1><strong>THE WHISPERER</strong></h1>
+        </div>
+        <div id="midColumn">
+            <div class="boss">
+                <div id="timeBar">
+                    <p id="timeRemainingBar">Time Remaining: <span id="t">?</span></p>
+                </div>
+                <div id="bossBackLevel">
+                    <div id="bossFrontLevel">
+                    </div>
+                </div>
+                <p id="bossHealthIndicator" style="margin-top: -4px;">/100</p>
+            </div>
+            <div id="container">
+                <div id="combatLog">
+                    <h4>Combat log</h4>
+                    <p id="log"></p>
+                    <p id='enemyLog'></p>
+                </div>
+                <div id="enemyDisplay">
+                    <img id="enemyImage" src="../Images/enemy.jpeg"
+                        alt="Photo of a lifeless ghoul called the whisperer">
+                </div>
+
+            </div>
+            <div id="gameplay">
+                <!--<button id = "attack" onclick = "attack()">Attack</button> -->
+                <!-- <button id = "defend" onclick = "defend()">Defend</button> -->
+            </div>
+            <div id="gameplay">
+                <button id="light" class="btn" onclick="attack()">Attack</button>
+                <button id="charge" class="btn" onclick="setCharge()">Charge</button>
+                <button id="block" class="btn" onclick="block()">Block</button>
+            </div>
+            <div class="playerHealth">
+                <div id="backLevel">
+                    <div id="frontLevel">
+                    </div>
+                </div>
+                <p id="healthIndicator" style="margin-top: -4px;">/100</p>
+            </div>
+        </div>
+        <div id="footer">Hint - Only a charged attack can break an enemy's shield!</div>
+    </div>
+    <div id="buttons">
+        <button id="restartBtn" class="Btns" onclick="restart();">Restart game</button>
+    </div>
+
+    <audio id="AttackAudio" src="../Music/Attack.mp3"></audio>
+    <audio id="ChargeAudio" src="../Music/Charge.mp3"></audio>
+    <audio id="BlockAudio" src="../Music/Block.mp3"></audio>
+    <audio id="BossAttackAudio" src="../Music/BossAttack.mp3"></audio>
+    <audio id="BossHeavyAttackAudio" src="../Music/BossHeavyAttack.mp3"></audio>
+
+    <script src="../js/timedEvent.js"></script>
+    <script>
+
+        var weaponDamage; // set in getDamage(); 
+        var chargeMultiplier = 1.5;
+        var immunity = false;
+        var bossImmunity = false;
+        var charge = false;
+        var chargeDamage;
+        var bossResponse; // set in getEnemyResponse();
+        staticWeaponDamage = sessionStorage.getItem('staticWeaponDamage');
+        console.log(staticWeaponDamage);
+        staticDifficulty = sessionStorage.getItem('staticDifficulty');
+        console.log(staticDifficulty);
+        var eventStatus = sessionStorage.getItem('eventWhispererDead');
+        console.log(eventStatus);
+
+        window.addEventListener('load', initialBossHealth);
+        window.addEventListener('load', setBossHealth);
+        window.addEventListener('load', setHealth);
+        window.addEventListener('load', getDamage); // these are necessary dont delete 
+
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem('timeRem') !== null) {
+                timeRem = sessionStorage.getItem('timeRem');
+                startTimer();
+            } else {
+                document.getElementById('t').innerHTML = 'ERROR';
+            }
+        });
+
+        function getDamage() {
+            fetch('http://andymcdowell.hosting.hal.davecutting.uk/1030_APIs/characterDamage.php?minDmg=5&maxDmg=10&critChance=10&critDmg=20')
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    let damage = data.dmgResult;
+                    let critStat = data.crit;
+                    let error = data.err;
+                    console.log(damage);
+                    console.log(critStat);
+                    console.log(error);
+                    weaponDamage = damage;
+                })
+        }
+
+        window.addEventListener('load', getEnemyResponse); // these are necessary dont delete 
+        function getEnemyResponse() {
+            fetch('http://andymcdowell.hosting.hal.davecutting.uk/1030_APIs/diceroll.php')
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+                    let dice = data;
+                    console.log(dice);
+                    bossResponse = dice;
+                })
+        }
+
+        function enemyResponse() {
+            getEnemyResponse();
+            switch (bossResponse) {
+                case 1:
+                    bossAttack();
+                    break;
+                case 2:
+                    bossAttack();
+                    break;
+                case 3:
+                    bossMiss();
+                    break;
+                case 4:
+                    bossHeavyAttack();
+                    break;
+                case 5:
+                    bossBlock();
+                    break;
+                case 6:
+                    bossUnblockableAttack();
+                    break;
+                default:
+                    document.getElementById('enemyLog').innerHTML = 'Dice roll error';
+                    break;
+            }
+        }
+
+        function playAttack() {
+            var audio = document.getElementById('AttackAudio');
+            audio.play();
+        }
+
+        function playCharge() {
+            var audio = document.getElementById('ChargeAudio');
+            audio.play();
+        }
+        function playBlock() {
+            var audio = document.getElementById('BlockAudio');
+            audio.play();
+        }
+        function playBossAttack() {
+            var audio = document.getElementById('BossAttackAudio');
+            audio.play();
+        }
+        function playHeavyAttack() {
+            var audio = document.getElementById('BossHeavyAttackAudio');
+            audio.play();
+        }
+
+        function bossAttack() {
+            playBossAttack();
+            health = sessionStorage.getItem('staticHealth');
+            if (immunity != true) {
+                if (health > 18) {
+                    health = health - 18;
+                    console.log('HEALTH: ' + health);
+                    sessionStorage.setItem('staticHealth', health);
+                    document.getElementById('frontLevel').style.width = health + '%';
+                    setHealth();
+                    document.getElementById('enemyLog').innerHTML = 'Attack Damage: ' + 18;
+                } else {
+                    event.preventDefault();
+                    sessionStorage.setItem('staticHealth', health);
+                    event.preventDefault();
+                    sessionStorage.setItem('timeRem', timeRem);
+                    if (timer !== undefined) {
+                        clearInterval(timer);
+                    }
+                    window.location = "LoseSummary.html";
+                }
+            } else {
+                document.getElementById('enemyLog').innerHTML = 'You blocked an attack!';
+                immunity = false;
+                document.getElementById('block').style.border = "1px black solid";
+            }
+        }
+        function bossHeavyAttack() {
+            playHeavyAttack();
+            if (immunity != true) {
+                if (health > 25) {
+                    health = health - 25;
+                    console.log('HEALTH: ' + health);
+                    sessionStorage.setItem('staticHealth', health);
+                    document.getElementById('frontLevel').style.width = health + '%';
+                    setHealth();
+                    document.getElementById('enemyLog').innerHTML = 'Heavy Attack Damage: ' + 25;
+                } else {
+                    event.preventDefault();
+                    sessionStorage.setItem('staticHealth', health);
+                    event.preventDefault();
+                    sessionStorage.setItem('timeRem', timeRem);
+                    if (timer !== undefined) {
+                        clearInterval(timer);
+                    }
+                    window.location = "LoseSummary.html";
+                }
+            } else {
+                document.getElementById('enemyLog').innerHTML = 'You blocked a heavy attack!';
+                immunity = false;
+                document.getElementById('block').style.border = "1px black solid";
+            }
+        }
+
+        function bossUnblockableAttack() {
+            playHeavyAttack();
+            if (health > 10) {
+                health = health - 10;
+                console.log('HEALTH: ' + health);
+                sessionStorage.setItem('staticHealth', health);
+                document.getElementById('frontLevel').style.width = health + '%';
+                setHealth();
+                document.getElementById('enemyLog').innerHTML = 'Boss used an unblockable attack! <br>Damage: ' + 10;
+            } else {
+                event.preventDefault();
+                sessionStorage.setItem('staticHealth', health);
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                window.location = "LoseSummary.html";
+            }
+        }
+
+
+        function bossBlock() {
+            playBlock();
+            if (bossImmunity != true) {
+                if (health > 0) {
+                    bossImmunity = true;
+                    document.getElementById('bossBackLevel').style.border = "4px blue solid";
+                    document.getElementById('enemyLog').innerHTML = 'Used a shield';
+                } else {
+                    alert('you are dead');
+                }
+            } else {
+                enemyResponse();
+            }
+        }
+
+        function bossMiss() {
+            if (bossHealth > 0 && health > 0) {
+                document.getElementById('enemyLog').innerHTML = 'Enemy missed an attack!';
+            }
+        }
+
+        function block() {
+            playBlock();
+            if (immunity != true) {
+                if (health > 0) {
+                    immunity = true;
+                    document.getElementById('block').style.border = "4px blue solid";
+                    document.getElementById('log').innerHTML = 'Block next attack';
+                    enemyResponse();
+                } else {
+                    alert('you are dead');
+                }
+            }
+        }
+
+        var bossHealth;
+        function initialBossHealth() {
+            if (staticDifficulty == "Hard") {
+                bossHealth = 125;
+            } else {
+                bossHealth = 100;
+            }
+        }
+
+        function attack() {
+            playAttack();
+            if (bossHealth > 0) {
+                if (bossImmunity != true) {
+                    if (charge == true) {
+                        getDamage();
+                        chargeDamage = weaponDamage * chargeMultiplier * staticWeaponDamage;
+                        bossHealth = bossHealth - chargeDamage;
+                        console.log(bossHealth);
+                        if (staticDifficulty == "Hard") {
+                            document.getElementById('bossFrontLevel').style.width = ((bossHealth / 125) * 100) + '%';
+                        } else {
+                            document.getElementById('bossFrontLevel').style.width = bossHealth + '%';
+                        }
+                        charge = false;
+                        document.getElementById('charge').style.border = "1px black solid";
+                        document.getElementById('log').innerHTML = 'Charge Attack Damage: ' + chargeDamage;
+                        setBossHealth();
+                        if (bossHealth <= 0) {
+                            if (sessionStorage.getItem("bosse") != "ERROR") {
+                                if (sessionStorage.getItem("bosse") >= 0) {
+                                    var y = sessionStorage.getItem("bosse");
+                                    y++;
+                                    sessionStorage.setItem("bosse", y);
+                                } else {
+                                    sessionStorage.setItem("bosse", "ERROR");
+                                }
+                            }
+                            event.preventDefault();
+                            sessionStorage.setItem('staticHealth', health);
+                            event.preventDefault();
+                            sessionStorage.setItem('timeRem', timeRem);
+                            if (timer !== undefined) {
+                                clearInterval(timer);
+                            }
+                            health = 100;
+                            sessionStorage.setItem('staticHealth', health);
+                            setHealth();
+                            eventStatus = true;
+                            sessionStorage.setItem('eventWhispererDead', eventStatus);
+                            window.location = "DragonEntrance.html";
+                        } else {
+                            enemyResponse();
+                        }
+                    } else {
+                        getDamage();
+                        finalWeaponDamage = weaponDamage * staticWeaponDamage;
+                        bossHealth = bossHealth - finalWeaponDamage;
+                        console.log(bossHealth);
+                        if (staticDifficulty == "Hard") {
+                            document.getElementById('bossFrontLevel').style.width = ((bossHealth / 125) * 100) + '%';
+                        } else {
+                            document.getElementById('bossFrontLevel').style.width = bossHealth + '%';
+                        }
+                        document.getElementById('log').innerHTML = 'Attack Damage: ' + finalWeaponDamage;
+                        setBossHealth();
+                        if (bossHealth <= 0) {
+                            if (sessionStorage.getItem("bosse") != "ERROR") {
+                                if (sessionStorage.getItem("bosse") >= 0) {
+                                    var y = sessionStorage.getItem("bosse");
+                                    y++;
+                                    sessionStorage.setItem("bosse", y);
+                                } else {
+                                    sessionStorage.setItem("bosse", "ERROR");
+                                }
+                            }
+                            event.preventDefault();
+                            sessionStorage.setItem('staticHealth', health);
+                            event.preventDefault();
+                            sessionStorage.setItem('timeRem', timeRem);
+                            if (timer !== undefined) {
+                                clearInterval(timer);
+                            }
+                            health = 100;
+                            sessionStorage.setItem('staticHealth', health);
+                            setHealth();
+                            eventStatus = true;
+                            sessionStorage.setItem('eventWhispererDead', eventStatus);
+                            window.location = "DragonEntrance.html";
+                        } else {
+                            enemyResponse();
+                        }
+                    }
+                } else {
+                    if (charge == true) {
+                        chargeDamage = 15;
+                        bossHealth = bossHealth - chargeDamage;
+                        console.log(bossHealth);
+                        if (staticDifficulty == "Hard") {
+                            document.getElementById('bossFrontLevel').style.width = ((bossHealth / 125) * 100) + '%';
+                        } else {
+                            document.getElementById('bossFrontLevel').style.width = bossHealth + '%';
+                        }
+                        charge = false;
+                        bossImmunity = false;
+                        document.getElementById('charge').style.border = "1px black solid";
+                        document.getElementById('bossBackLevel').style.border = "1px black solid";
+                        document.getElementById('log').innerHTML = 'Charge Attack Broke Enemy Shield!<br>Damage: ' + chargeDamage;
+                        setBossHealth();
+                        if (bossHealth <= 0) {
+                            if (sessionStorage.getItem("bosse") != "ERROR") {
+                                if (sessionStorage.getItem("bosse") >= 0) {
+                                    var y = sessionStorage.getItem("bosse");
+                                    y++;
+                                    sessionStorage.setItem("bosse", y);
+                                } else {
+                                    sessionStorage.setItem("bosse", "ERROR");
+                                }
+                            }
+                            event.preventDefault();
+                            sessionStorage.setItem('staticHealth', health);
+                            event.preventDefault();
+                            sessionStorage.setItem('timeRem', timeRem);
+                            if (timer !== undefined) {
+                                clearInterval(timer);
+                            }
+                            health = 100;
+                            sessionStorage.setItem('staticHealth', health);
+                            setHealth();
+                            eventStatus = true;
+                            sessionStorage.setItem('eventWhispererDead', eventStatus);
+                            window.location = "DragonEntrance.html";
+                        } else {
+                            enemyResponse();
+                        }
+                    } else {
+                        document.getElementById('log').innerHTML = 'The enemy blocked your attack!'
+                        enemyResponse();
+                    }
+                }
+            } else {
+                if (sessionStorage.getItem("bosse") != "ERROR") {
+                    if (sessionStorage.getItem("bosse") >= 0) {
+                        var y = sessionStorage.getItem("bosse");
+                        y++;
+                        sessionStorage.setItem("bosse", y);
+                    }
+                    else { sessionStorage.setItem("bosse", "ERROR") }
+                }
+                event.preventDefault();
+                sessionStorage.setItem('staticHealth', health);
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                health = 100;
+                sessionStorage.setItem('staticHealth', health);
+                setHealth();
+                eventStatus = true;
+                sessionStorage.setItem('eventWhispererDead', eventStatus);
+                window.location = "DragonEntrance.html";
+            }
+        }
+
+        function setCharge() {
+            playCharge();
+            if (charge != true) {
+                if (bossHealth > 0) {
+                    charge = true;
+                    document.getElementById('charge').style.border = "4px red solid";
+                    document.getElementById('log').innerHTML = 'Weapon charged';
+                    enemyResponse();
+                } else {
+                    event.preventDefault();
+                    sessionStorage.setItem('staticHealth', health);
+                    event.preventDefault();
+                    sessionStorage.setItem('timeRem', timeRem);
+                    if (timer !== undefined) {
+                        clearInterval(timer);
+                    }
+                    health = 100;
+                    sessionStorage.setItem('staticHealth', health);
+                    setHealth();
+                    eventStatus = true;
+                    sessionStorage.setItem('eventWhispererDead', eventStatus);
+                    window.location = "DragonEntrance.html";
+                }
+            } else {
+                document.getElementById('log').innerHTML = 'Weapon already charged, attack or block.';
+            }
+        }
+
+        function setBossHealth() {
+            if (staticDifficulty == "Hard") {
+                document.getElementById('bossHealthIndicator').innerHTML = bossHealth + '/125';
+            } else {
+                document.getElementById('bossHealthIndicator').innerHTML = bossHealth + '/100';
+            }
+        }
+        function restart() {
+            window.location = "Start.html";
+        }
+
+    </script>
+</body>
+
+</html>

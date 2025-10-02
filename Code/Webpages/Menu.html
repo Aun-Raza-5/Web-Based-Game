@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <script src="../js/timedEvent.js"></script>
+    <style type="text/css">
+        #Menu {
+            width: 70%;
+            margin: 180px auto;
+            background-color: #BDB7AB;
+            border: 1px solid black;
+            padding: 15px;
+        }
+
+        body {
+            font-family: fantasy;
+            box-sizing: border-box;
+            font-size: 1.3em;
+            background-color: #80471C;
+        }
+
+        .prompt {
+            margin: 50px auto;
+            padding: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        label {
+            display: inline-block;
+            width: 120px;
+            text-align: right;
+        }
+
+        .text {
+            font-size: 1.1em;
+            width: 55%;
+            padding: 5px 5px;
+            margin: 8px 10px;
+            outline: none;
+        }
+
+        fieldset {
+            border: none;
+        }
+
+        button {
+            width: 180px;
+            height: 60px;
+            margin: 50px auto;
+            background-color: black;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: green;
+        }
+
+        input[type='text'] {
+            font-family: fantasy;
+        }
+    </style>
+
+    <script>
+        function playGame() {
+            if (validate() == true) {
+                startTimer();
+                namestoragestart();
+                roomstoragestart();
+                bossstoragestart();
+                difficutlyStorageStart();
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                window.location = 'TheEntrance.html';
+            }
+        }
+
+        function validate() {
+            let ok = false;
+            var name = document.getElementById('Name').value;
+            const reg = /^[ a-zA-Z\-]+$/;
+            if (reg.test(name) == true) {
+                ok = true;
+            } else if (name.length == 0) {
+                document.getElementById('Name').style.backgroundColor = "rgba(255,0,0,0.5)";
+                document.getElementById('Name').value = "Name cannot be Empty.";
+            } else {
+                document.getElementById('Name').style.backgroundColor = "rgba(255,0,0,0.5)";
+                document.getElementById('Name').value = "Name must only contain alphabetical characters.";
+            }
+            return ok;
+        }
+        function healthStorageStart() {
+            var health = 100;
+            sessionStorage.setItem('staticHealth', health);
+        }
+
+        function weaponDamageStorageStart() {
+            var wepDamageStorage = 1;
+            sessionStorage.setItem('staticWeaponDamage', wepDamageStorage);
+        }
+
+        function keyStorageStart() {
+            var key = false;
+            sessionStorage.setItem('staticKey', key);
+        }
+
+        function amuletStorageStart() {
+            var amulet = false;
+            sessionStorage.setItem('staticAmulet', amulet);
+        }
+
+        function namestoragestart() {
+            let name = document.getElementById('Name').value;
+            sessionStorage.setItem('name', name);
+        }
+        function roomstoragestart() {
+            var xe = 0;
+            sessionStorage.setItem('roomc', xe);
+        }
+        function bossstoragestart() {
+            var xe = 0;
+            sessionStorage.setItem('bosse', xe);
+        }
+
+        function eventWhispererScare() {
+            let eventScare = false;
+            sessionStorage.setItem('eventWhispererScare', eventScare);
+        }
+
+        function eventPotionDrink() {
+            let eventPotion = false;
+            sessionStorage.setItem('eventPotion', eventPotion);
+        }
+
+        function eventAmuletPick() {
+            let eventAmulet = false;
+            sessionStorage.setItem('eventAmulet', eventAmulet);
+        }
+
+        function eventSwordPick() {
+            let eventSword = false;
+            sessionStorage.setItem('eventSword', eventSword);
+        }
+
+        function eventStaffPick() {
+            let eventStaff = false;
+            sessionStorage.setItem('eventStaff', eventStaff);
+        }
+
+        function eventWeaponUpgrade() {
+            let eventUpgrade = false;
+            sessionStorage.setItem('eventWepUpgrade', eventUpgrade);
+        }
+
+        function eventWhispererDead() {
+            let whispererDead = false;
+            sessionStorage.setItem('eventWhispererDead', whispererDead);
+        }
+
+        function eventOutOfTimeStart() {
+            let outOfTime = false;
+            sessionStorage.setItem('eventOutOfTime', outOfTime);
+        }
+
+        window.addEventListener('load', healthStorageStart);
+        window.addEventListener('load', keyStorageStart);
+        window.addEventListener('load', weaponDamageStorageStart);
+        window.addEventListener('load', amuletStorageStart);
+        window.addEventListener('load', eventWhispererScare);
+        window.addEventListener('load', eventPotionDrink);
+        window.addEventListener('load', eventAmuletPick);
+        window.addEventListener('load', eventSwordPick);
+        window.addEventListener('load', eventStaffPick);
+        window.addEventListener('load', eventWeaponUpgrade);
+        window.addEventListener('load', eventWhispererDead);
+        window.addEventListener('load', eventOutOfTimeStart);
+
+        function difficutlyStorageStart() {
+            var staticDifficulty = document.getElementById("diff").value;
+            sessionStorage.setItem('staticDifficulty', staticDifficulty);
+        }
+    </script>
+</head>
+
+<body>
+    <div id="Menu">
+        <fieldset class="prompt">
+            <legend>
+                <h1>Welcome to the Labyrinth!</h1>
+            </legend>
+            <label for="Name">Nickname:</label>
+            <input type="text" id="Name" name="Name" size="25" class="text">
+            <br>
+            <label for="diff">Difficulty:</label>
+            <select id="diff" name="diff" class="text">
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+            <br>
+            <button id="play" onclick="playGame();">Play</button>
+        </fieldset>
+    </div>
+
+
+</body>
+
+</html>

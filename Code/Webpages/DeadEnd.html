@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Room 6</title>
+    <link rel="stylesheet" href="Health.css" />
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #80471C;
+            font-family: fantasy;
+        }
+
+        #wholeContainer {
+            margin: auto;
+            margin-top: 40px;
+            display: flex;
+            border: black 2px solid;
+            width: 90%;
+            background-color: lightgrey;
+            height: 700px;
+
+        }
+
+        #leftContainer {
+            width: 50%;
+            background-color: #BDB7AB;
+        }
+
+        #title {
+            font-size: 50px;
+        }
+
+        #story {
+            font-size: 20px;
+            overflow: hidden;
+            background-color: #BDB7AB;
+            height: 70%;
+            margin-left: 20px;
+        }
+
+        #hints {
+            color: #006400;
+            margin: auto auto auto 40px;
+        }
+
+        #help {
+            float: left;
+        }
+
+        #textbox {
+            margin: auto auto auto 80px;
+        }
+
+        #story>h1 {
+            margin-left: 10px;
+            font-family: fantasy;
+        }
+
+        #gameplay {
+
+            border: black, 2px, red;
+            background-color: #98BF64;
+            height: 20%;
+            width: 75%;
+            margin: auto;
+            padding: auto;
+
+        }
+
+        .in {
+            background-color: #98BF64;
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        .invalid {
+            background-color: rgba(255, 0, 0, 0.9);
+            border: 1px solid black;
+            margin: 40px auto auto 30px;
+            height: 30%;
+        }
+
+        #rightContainer {
+            width: 50%;
+            background-color: black;
+            margin: 0px, 0px, 0px, 0px;
+
+        }
+
+        #timeBar {
+            color: white;
+            text-align: right;
+        }
+
+        #visuals {
+            background-color: grey;
+            height: 77%;
+            margin-top: 0px;
+            width: 95%;
+            margin: auto;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-image: url("../Images/deadend.jpeg");
+            position: relative;
+            top: 0;
+            left: 0;
+        }
+
+        .gameImageShow {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 60%;
+            height: 80%;
+            z-index: 1;
+        }
+
+        .playerHealth {
+            width: 50%;
+            margin: auto;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .option:hover {
+            color: yellow;
+        }
+
+        #blackLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            opacity: 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            margin: 50px auto auto 50px;
+            background-color: #006400;
+            border: 1px solid black;
+            color: black;
+            font-size: 1.2em;
+        }
+
+        .visible:hover {
+            background-color: yellow;
+        }
+
+        .Btns {
+            background-color: black;
+            color: white;
+            font-size: 1.1em;
+            border: none;
+            margin: 5px;
+        }
+
+        .Btns:hover {
+            color: black;
+            background-color: red;
+            border: none;
+        }
+
+        #buttons {
+            width: 20%;
+            margin: 20px auto 0px auto;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="buttons">
+        <button id="restartBtn" class="Btns" onclick="restart();">Restart game</button>
+    </div>
+    <div id="wholeContainer">
+        <div id="blackLayerTrans"></div>
+        <div id="leftContainer">
+            <div id="story">
+                <h1 id=title><strong>A DEAD END</strong></h1>
+                <p id="story1">You approach a dead end. You can look around and search for something that can help you
+                    escape or you
+                    can
+                    turn back. While you decide on what to do next, you hear someone coming towards you.
+                </p>
+                <div id="textbox">
+                    <span id="msg"></span>
+                    <p id="pic"></p>
+                    <ul id="hints"></ul>
+                </div>
+            </div>
+            <div id="gameplay">
+                <p id="input">Enter your answers here:</p>
+                <input type="text" size="40" max="20" class="in" id="UserChoice" onclick="reset();">
+                <button id="sub" onclick="showHint(); answers();">Confirm</button>
+                <button id="amuletOption1" class="hidden" onclick="pickAmulet()">Equip Amulet</button>
+                <button id="amuletOption2" class="hidden" onclick="dontPickAmulet()">Disregard Amulet</button>
+                <br>
+            </div>
+        </div>
+        <!--Amulet, fall into pit, climb out-->
+        <div id="rightContainer">
+            <div id="timeBar">
+                <p id="timeRemainingBar">Time Remaining: <span id="t">?</span></p>
+                <img id="torch" src="../Images/torches1.png">
+            </div>
+            <div id="visuals">
+                <img id="gameImage" class="hidden" src="../Images/silverAmulet-removebg-preview.png"
+                    alt="An Image of a Silver Amulet">
+                <img id="blackLayer" src="../Images/blackLayer.jpg">
+            </div>
+            <div class="playerHealth">
+                <div id="backLevel">
+                    <div id="frontLevel">
+                    </div>
+                </div>
+                <p id="healthIndicator" style="margin-top: -4px;">/100</p>
+            </div>
+        </div>
+    </div>
+    <script src="../js/timedEvent.js"></script>
+    <script>
+        var x = 0;
+        var correct = false;
+        var eventStatus = sessionStorage.getItem('eventAmulet');
+        console.log(eventStatus);
+        window.addEventListener('load', setHealth);
+        window.addEventListener('load', function () {
+            document.getElementById('blackLayerTrans').style.opacity = "0";
+        });
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem("del") != 1) {
+                if (sessionStorage.getItem("roomc") != "ERROR") {
+                    if (sessionStorage.getItem("roomc") >= 0) {
+                        var y = sessionStorage.getItem("roomc");
+                        y++;
+                        sessionStorage.setItem("roomc", y);
+                    }
+                    else { sessionStorage.setItem("roomc", "ERROR") }
+                }
+                sessionStorage.setItem("del", 1);
+            }
+        });
+
+        window.addEventListener('load', function () {
+            if (sessionStorage.getItem('timeRem') !== null) {
+                timeRem = sessionStorage.getItem('timeRem');
+                startTimer();
+            } else {
+                document.getElementById('t').innerHTML = 'ERROR';
+            }
+        });
+        // for all acceptable answers
+        function answers() {
+            const reg = /^[ a-zA-Z\-]+$/;
+            var UserAns = document.getElementById('UserChoice').value;
+            var ans = UserAns.toLowerCase();
+            if ((ans.includes("search") == true || ans.includes("look") == true || ans.includes("explore"))
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                document.getElementById('gameImage').className = "gameImageShow";
+                document.getElementById('amuletOption1').className = 'visible';
+                document.getElementById('amuletOption2').className = 'visible';
+                document.getElementById('input').className = 'hidden';
+                document.getElementById('sub').className = 'hidden';
+                document.getElementById('UserChoice').className = 'hidden';
+                correct = true;
+            } else if ((ans.includes("back") == true || ans.includes("previous room") == true || ans.includes("leave") == true || ans.includes("turn around") == true)
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                event.preventDefault();
+                sessionStorage.setItem('timeRem', timeRem);
+                if (timer !== undefined) {
+                    clearInterval(timer);
+                }
+                window.location = "ThreePaths.html";
+                correct = true;
+            } else if (ans.includes("give up") == true
+                && ans.includes("do not") == false
+                && ans.includes("don't") == false
+                && ans.includes("dont") == false) {
+                window.location = "Pit.html";
+                correct = true;
+            } else if (ans == "") {
+                document.getElementById('msg').innerHTML = "<br>Answers can not be empty.";
+                document.getElementById('UserChoice').className = "invalid";
+                correct = true;
+                x--;
+            } else if (reg.test(ans) == false) {
+                document.getElementById('UserChoice').className = "invalid";
+                document.getElementById('UserChoice').value = "Text only!";
+                correct = false;
+            } else {
+                document.getElementById('msg').innerHTML = "<br>Invalid answer, please try again.";
+                document.getElementById('UserChoice').className = "invalid";
+                document.getElementById('UserChoice').value = "Wrong answer!";
+                correct = false;
+            }
+
+        }
+
+        // for all the hints, if u need to change hints just change the options in array, i will change the code myself.
+        function showHint() {
+            x++;
+            if (x > 2 && correct == false) {
+                document.getElementById('pic').innerHTML = '<img id = "help" src = "../Images/help.png" alt="Help">';
+                document.getElementById('msg').innerHTML = "<br>Here are some hints for you: ";
+                document.getElementById('help').addEventListener("mouseover", show);
+                document.getElementById('help').addEventListener("mouseleave", hide);
+            } else if (correct) {
+                document.getElementById('pic').innerHTML = '';
+            }
+
+        }
+        // this contains the array for all hints
+        function show() {
+            var options = ["You can turn back", "You can give up and wait for . . . ", "You can search the area"];
+            let hints = document.getElementById('hints');
+            for (i = 0; i < options.length; i++) {
+                var li = document.createElement('li');
+                li.innerText = options[i];
+                hints.appendChild(li);
+            }
+        }
+        function hide() {
+            document.getElementById('hints').innerHTML = "";
+        }
+        function reset() {
+            var choice = document.getElementById('UserChoice');
+            if (choice.className == "invalid") {
+                choice.className = "in";
+                choice.value = "";
+            }
+        }
+
+        function pickAmulet() {
+            amulet = sessionStorage.getItem('staticAmulet');
+            if (amulet != true) {
+                amulet = true;
+
+                let f = "Dragon Amulet";
+                let items = sessionStorage.getItem("item");
+                if (items != null) {
+                    items = items + ", " + f;
+                    sessionStorage.setItem("item", items);
+                }
+                else {
+
+                    items = f;
+                    sessionStorage.setItem("item", items);
+                }
+
+
+                sessionStorage.setItem('staticAmulet', amulet);
+
+                eventStatus = true;
+                sessionStorage.setItem('eventAmulet', eventStatus);
+
+                window.location = "Pit.html";
+            } else {
+                document.getElementById('story1').innerHTML('You already have the amulet equipped');
+            }
+            document.getElementById('gameImage').className = 'hidden';
+            document.getElementById('amuletOption1').className = 'hidden';
+            document.getElementById('amuletOption2').className = 'hidden';
+        }
+
+        function dontPickAmulet() {
+            document.getElementById('gameImage').className = 'hidden';
+            document.getElementById('amuletOption1').className = 'hidden';
+            document.getElementById('amuletOption2').className = 'hidden';
+            document.getElementById('input').className = '';
+            document.getElementById('sub').className = '';
+            document.getElementById('UserChoice').className = 'in';
+        }
+        function restart() {
+            window.location = "Start.html";
+        }
+    </script>
+</body>
+
+</html>

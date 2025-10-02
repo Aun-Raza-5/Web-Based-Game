@@ -1,0 +1,102 @@
+
+#backLevel {
+    width: 100%;
+    height: 40px;
+    padding: 0px;
+    border: 2px solid black;
+    background-color: red;
+}
+
+#frontLevel {
+    width: 100%;
+    height: 100%;
+    background-color: green;
+    color:white;
+}
+
+#healthIndicator {
+    color: white;
+    font-family: fantasy;
+}
+
+#blackLayerTrans {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-image: url('../Images/blackLayer.jpg');
+    opacity: 1;
+    transition: opacity 4s ease-in-out;
+    pointer-events: none;
+}
+
+#timeBar {
+    display: flex;
+}
+
+#timeRemainingBar {
+    width: 92%;
+}
+
+#torch {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 3%;
+    height: 3%;
+    content:url("../Images/torches1.png");
+    animation: slide 2.5s infinite;
+}
+
+@keyframes slide {
+    6.6%{
+        content: url("../Images/torches2.png");
+    }
+    13.2%{
+        content: url("../Images/torches3.png");
+    }
+    19.8%{
+        content: url("../Images/torches4.png");
+    }
+    26.4%{
+        content: url("../Images/torches5.png");
+    }
+    33%{
+        content: url("../Images/torches6.png");
+    }
+    39.6%{
+        content: url("../Images/torches7.png");
+    }
+    46.2%{
+        content: url("../Images/torches8.png");
+    }
+    52.8%{
+        content: url("../Images/torches9.png");
+    }
+    59.4%{
+        content: url("../Images/torches10.png");
+    }
+    66%{
+        content: url("../Images/torches11.png");
+    }
+    72.6%{
+        content: url("../Images/torches12.png");
+    }
+    79.2%{
+        content: url("../Images/torches13.png");
+    }
+    85.8%{
+        content: url("../Images/torches14.png");
+    }
+    92.4%{
+        content: url("../Images/torches1.png");
+    }
+    99%{
+        content: url("../Images/torches2.png");
+    }
+    100%{
+        content: url("../Images/torches3.png");
+    }
+}
